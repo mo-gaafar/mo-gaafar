@@ -23,6 +23,8 @@ import { SiteSettings } from './globals/SiteSettings'
 import { Home } from './globals/Home'
 import { importReviews } from './seed/importReviews'
 import { configureNewsletter } from './seed/configureNewsletter'
+import { configureOffer } from './seed/configureOffer'
+import { importPortrait } from './seed/importPortrait'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -31,6 +33,8 @@ export default buildConfig({
   onInit: async (payload) => {
     await importReviews(payload)
     await configureNewsletter(payload)
+    await configureOffer(payload)
+    await importPortrait(payload).catch(error => payload.logger.error({ err: error, msg: 'Profile image import failed' }))
   },
   admin: {
     user: Users.slug,
@@ -135,7 +139,7 @@ export default buildConfig({
           enabled: { find: true, update: true },
         },
         home: {
-          description: 'Home-page content: hero, proof metrics, and section visibility.',
+          description: 'Home hero, calls to action, featured engineering offer, FAQs and search metadata.',
           enabled: { find: true, update: true },
         },
       },

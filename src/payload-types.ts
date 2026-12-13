@@ -1332,7 +1332,7 @@ export interface SiteSetting {
   firstName: string;
   lastName: string;
   /**
-   * Headline identity, e.g. "Senior Forward-Deployed Engineer".
+   * Headline identity, e.g. "CTO & Forward-Deployed Engineer".
    */
   roleTitle: string;
   /**
@@ -1394,7 +1394,7 @@ export interface Home {
    */
   kicker?: string | null;
   /**
-   * Main hero headline.
+   * Start a new line for the accented part of your homepage headline.
    */
   headline: string;
   lede: string;
@@ -1419,6 +1419,32 @@ export interface Home {
         id?: string | null;
       }[]
     | null;
+  pilotAudience: string;
+  pilotTitle: string;
+  pilotAccent: string;
+  pilotSummary: string;
+  pilotIntro: string;
+  pilotAction: string;
+  pilotCaption: string;
+  pilotProcess: string;
+  pilotScope: string;
+  pilotBuild: string;
+  pilotHandover: string;
+  pilotReviewer: string;
+  pilotCase: string;
+  pilotQuestionOne: string;
+  pilotAnswerOne: string;
+  pilotQuestionTwo: string;
+  pilotAnswerTwo: string;
+  pilotQuestionThree: string;
+  pilotAnswerThree: string;
+  pilotQuestionFour: string;
+  pilotAnswerFour: string;
+  pilotContact: string;
+  pilotPrompt: string;
+  pilotMessage: string;
+  pilotSeoTitle: string;
+  pilotDescription: string;
   servicesHeading?: string | null;
   servicesIntro?: string | null;
   visibility?: {
@@ -1502,6 +1528,32 @@ export interface HomeSelect<T extends boolean = true> {
         label?: T;
         id?: T;
       };
+  pilotAudience?: T;
+  pilotTitle?: T;
+  pilotAccent?: T;
+  pilotSummary?: T;
+  pilotIntro?: T;
+  pilotAction?: T;
+  pilotCaption?: T;
+  pilotProcess?: T;
+  pilotScope?: T;
+  pilotBuild?: T;
+  pilotHandover?: T;
+  pilotReviewer?: T;
+  pilotCase?: T;
+  pilotQuestionOne?: T;
+  pilotAnswerOne?: T;
+  pilotQuestionTwo?: T;
+  pilotAnswerTwo?: T;
+  pilotQuestionThree?: T;
+  pilotAnswerThree?: T;
+  pilotQuestionFour?: T;
+  pilotAnswerFour?: T;
+  pilotContact?: T;
+  pilotPrompt?: T;
+  pilotMessage?: T;
+  pilotSeoTitle?: T;
+  pilotDescription?: T;
   servicesHeading?: T;
   servicesIntro?: T;
   visibility?:

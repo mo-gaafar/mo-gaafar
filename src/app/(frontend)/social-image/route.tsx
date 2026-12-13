@@ -12,7 +12,7 @@ export async function GET() {
     <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: 80, background: '#0d252e', color: '#f5f7f8', borderLeft: '18px solid #4cb6d6' }}>
       <div style={{ display: 'flex', fontSize: 30, color: '#83d4dc' }}>{settings.firstName} {settings.lastName}</div>
       <div style={{ display: 'flex', fontSize: 74, fontWeight: 700, maxWidth: 1000, lineHeight: 1.1 }}>{positioning(settings).role}</div>
-      <div style={{ display: 'flex', fontSize: 30 }}>Internal tools · AI agents · Pilot-ready MVPs</div>
+      <div style={{ display: 'flex', fontSize: 30 }}>Fractional CTO advisory · Internal tools · AI pilots</div>
     </div>, size,
   )
 }

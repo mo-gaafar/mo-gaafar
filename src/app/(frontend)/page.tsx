@@ -1,22 +1,23 @@
 import { Icon } from '../../components/Icon'
 import Link from 'next/link'
-import { getPayloadClient, mediaUrl } from '../../lib/payload'
+import Image from 'next/image'
+import { getPayloadClient, mediaAlt, mediaUrl } from '../../lib/payload'
 import { jsonLd, siteUrl } from '../../lib/seo'
 import { ContactOptions } from '../../components/ContactOptions'
 import { ClientProof } from '../../components/ClientProof'
 import { CatPlayground } from '../../components/CatPlayground'
 import { NewsletterSignup } from '../../components/NewsletterSignup'
 import { HeroPostcards } from '../../components/HeroPostcards'
-import { engineeringPath, positioning } from '../../lib/positioning'
-import { engineeringMessage } from '../../components/WhatsAppLink'
+import { engineeringPath, homeDefaults, offerContent, positioning } from '../../lib/positioning'
 import { RequestPreview } from '../../components/RequestPreview'
 
 export const dynamic = 'force-dynamic'
 
 export default async function HomePage() {
   const payload = await getPayloadClient()
-  const [settings, caseStudies, reviews, posts] = await Promise.all([
+  const [settings, home, caseStudies, reviews, posts] = await Promise.all([
     payload.findGlobal({ slug: 'site-settings' }),
+    payload.findGlobal({ slug: 'home', depth: 0 }),
     payload
       .find({
         collection: 'case-studies',
@@ -38,6 +39,10 @@ export default async function HomePage() {
   const name = `${settings.firstName || 'Mohamed'} ${settings.lastName || 'Gaafar'}`
   const portrait = mediaUrl(settings.profileImage, '/img/mo.jpeg')!
   const { role, description } = positioning(settings)
+  const offer = offerContent(home)
+  const service = `${offer.pilotTitle} ${offer.pilotAccent}`
+  const [headline, ...accent] = (home.headline || homeDefaults.headline).trim().split(/\r?\n/)
+  const actions = (home.ctas ?? []).filter(({ url }) => /^(?:\/(?![\/\\])|#|https:\/\/|mailto:|tel:)/i.test(url))
   return (
     <>
       <script
@@ -54,7 +59,7 @@ export default async function HomePage() {
               jobTitle: role,
               makesOffer: {
                 '@type': 'Offer',
-                itemOffered: { '@type': 'Service', '@id': `${siteUrl()}${engineeringPath}#service`, name: 'Forward-deployed AI engineering', url: `${siteUrl()}${engineeringPath}` },
+                itemOffered: { '@type': 'Service', '@id': `${siteUrl()}${engineeringPath}#service`, name: service, url: `${siteUrl()}${engineeringPath}` },
               },
               description,
               image: new URL(portrait, siteUrl()).href,
@@ -68,52 +73,54 @@ export default async function HomePage() {
       <header className="hero hub-hero" id="about">
         <div className="hero-grid">
           <div className="hero-copy">
-            <p className="hero-kicker">AI engineering for operations teams</p>
+            {home.kicker && <p className="hero-kicker">{home.kicker}</p>}
             <p className="hero-name">Hi, I’m {name}.</p>
             <h1>
-              Internal tools.
-              <span className="accent">Pilot-ready MVPs.</span>
+              {headline}{accent.length > 0 && <> <span className="accent">{accent.join(' ')}</span></>}
             </h1>
-            <p className="hero-lede">
-              I’m a senior forward-deployed engineer. I work alongside your team to turn inboxes
-              and spreadsheets into internal tools, test AI agents on real tasks and ship improvements in short cycles.
-            </p>
+            <p className="hero-lede">{home.lede || homeDefaults.lede}</p>
             <div className="hero-actions">
-              <Link className="btn btn-primary" href={engineeringPath}>
-                Explore the pilot <Icon name="arrowOutward" />
-              </Link>
-              <a className="btn btn-secondary" href="#offers">
-                See all services <Icon name="arrowDown" />
-              </a>
+              {actions.map(({ url, label, style }) => (
+                <Link key={url} className={style === 'link' ? 'text-link' : `btn btn-${style || 'primary'}`} href={url}>
+                  {label} <Icon name={url.startsWith('#') ? 'arrowDown' : 'arrowOutward'} />
+                </Link>
+              ))}
+              {!actions.length && <a className="btn btn-primary" href="#contact">{offer.pilotAction} <Icon name="arrowDown" /></a>}
             </div>
           </div>
           <aside className="hero-visual" aria-label="Portrait and a little about me">
             <div className="hero-portrait">
-              <img src={portrait} width={480} height={540} fetchPriority="high" alt={name} />
+              <Image src={portrait} width={800} height={800} priority sizes="(max-width: 880px) 110px, 430px"
+                unoptimized={!portrait.startsWith('/')} alt={mediaAlt(settings.profileImage, name)} />
             </div>
           </aside>
         </div>
         <HeroPostcards />
       </header>
-      <ClientProof reviews={reviews} />
+      {home.visibility?.showTestimonials !== false && <ClientProof reviews={reviews} />}
       <section className="section" id="offers">
         <div className="section-head">
           <p className="eyebrow">Ways to work together</p>
-          <h2>What could your team stop doing by hand?</h2>
+          <h2>{home.servicesHeading || homeDefaults.servicesHeading}</h2>
+          {home.servicesIntro && <p className="lead">{home.servicesIntro}</p>}
         </div>
         <Link className="featured-offer reveal" href={engineeringPath}>
           <div>
-            <span className="offer-label">For operations teams</span>
-            <h3>Forward-deployed AI engineering</h3>
-            <p>
-              Show me one repetitive workflow. I’ll build the first working version with the
-              people who run it, then use their feedback to get it ready for a pilot.
-            </p>
+            <span className="offer-label">{offer.pilotAudience}</span>
+            <h3>{service}</h3>
+            <p>{offer.pilotSummary}</p>
             <span className="offer-link">Try the workflow example <Icon name="arrowOutward" /></span>
           </div>
           <RequestPreview />
         </Link>
         <div className="other-services">
+          <article>
+            <h3>Fractional CTO</h3>
+            <p>I help founders decide what to build, evaluate vendors and set engineering priorities. Your team gets a technical roadmap and a partner for the hard decisions.</p>
+            <a className="text-link" href="#contact">
+              Discuss technical leadership <Icon name="arrowDown" />
+            </a>
+          </article>
           <article>
             <h3>AI software factory for agencies</h3>
             <p>
@@ -123,18 +130,9 @@ export default async function HomePage() {
               Explore agency delivery <Icon name="arrowOutward" />
             </Link>
           </article>
-          <article>
-            <h3>Workflow automation</h3>
-            <p>
-              Already have the right tools? I can automate routing, reminders and approvals between them.
-            </p>
-            <a className="text-link" href="#contact">
-              Discuss your workflow <Icon name="arrowOutward" />
-            </a>
-          </article>
         </div>
       </section>
-      {caseStudies.length > 0 && (
+      {home.visibility?.showCaseStudies !== false && caseStudies.length > 0 && (
         <section className="section" id="work">
           <div className="section-head">
             <p className="eyebrow">Selected work</p>
@@ -213,12 +211,10 @@ export default async function HomePage() {
       <section className="section" id="contact">
         <div className="section-head">
           <p className="eyebrow">Let’s talk</p>
-          <h2>What would you like to make work?</h2>
-          <p className="lead">
-            Tell me who does the work today, where they get stuck and what you’d like to test first.
-          </p>
+          <h2>What’s holding your team back?</h2>
+          <p className="lead">{offer.pilotPrompt}</p>
         </div>
-        <ContactOptions email={settings.email} message={engineeringMessage} />
+        <ContactOptions email={settings.email} message={offer.pilotMessage} />
       </section>
     </>
   )

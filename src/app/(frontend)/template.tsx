@@ -1,9 +1,14 @@
 'use client'
 
 import React, { useEffect, useRef } from 'react'
+import { measureClick } from '../../lib/conversion'
 
 export default function PageTransition({ children }: { children: React.ReactNode }) {
   const root = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    document.addEventListener('click', measureClick, true)
+    return () => document.removeEventListener('click', measureClick, true)
+  }, [])
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const page = root.current

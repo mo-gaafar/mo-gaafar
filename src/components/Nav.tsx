@@ -56,6 +56,7 @@ export function Nav({
           <span className="brand-role">{role}</span>
         </Link>
         <div className="sidenav-controls">
+          <Link className="mobile-contact" href={contactHref} onClick={() => setOpen(false)}>Contact</Link>
           <ThemeToggle />
           <button
             type="button"
@@ -105,7 +106,7 @@ export function Nav({
                     {socialIcon[s.label] ? (
                       <Icon name={socialIcon[s.label]} size={16} />
                     ) : (
-                      <span className="nav-glyph">{s.label === 'X' ? 'X' : s.label[0]}</span>
+                      <span className="nav-glyph">{s.label}</span>
                     )}
                   </a>
                 </li>

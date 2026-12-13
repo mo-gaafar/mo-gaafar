@@ -14,11 +14,14 @@ export function ClientProof({ reviews }: { reviews: Testimonial[] }) {
       <div className="section-head">
         <p className="eyebrow">Happy clients</p>
         <h2>Good work is a collaboration.</h2>
-        <p className="lead">A few words from people I’ve built with.</p>
       </div>
       <ReviewScroller>
         {reviews.map((review) => (
           <figure className="quote reveal" key={review.id}>
+            <figcaption>
+              <strong className="review-author"><ClientFlag location={review.location} />{review.author}</strong>
+              <span className="review-attribution">{[review.role, review.company, review.location].filter(Boolean).join(' · ')}</span>
+            </figcaption>
             {typeof review.rating === 'number' && (
               <p className="review-rating" aria-label={`Rated ${review.rating} out of 5`}>
                 <span className="review-stars" aria-hidden="true">{Array.from({ length: Math.floor(review.rating) }, (_, index) => <Icon key={index} name="star" size={34} />)}</span>
@@ -26,16 +29,7 @@ export function ClientProof({ reviews }: { reviews: Testimonial[] }) {
               </p>
             )}
             <blockquote>“{review.quote}”</blockquote>
-            <figcaption>
-              <strong className="review-author"><ClientFlag location={review.location} />{review.author}</strong>
-              {[review.role, review.company, review.location].filter(Boolean).length > 0 && (
-                <span className="review-attribution">{[review.role, review.company, review.location].filter(Boolean).join(' · ')}</span>
-              )}
-              <a href={upworkProfile} target="_blank" rel="noopener noreferrer">
-                {review.project || 'Client project'} <Icon name="arrowOutward" />
-              </a>
-              <small>{review.reviewDate}</small>
-            </figcaption>
+            <small>{review.reviewDate}</small>
           </figure>
         ))}
       </ReviewScroller>

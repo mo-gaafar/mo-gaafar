@@ -1,4 +1,5 @@
 import type { GlobalConfig } from 'payload'
+import { offerFields } from './offerFields'
 
 export const Home: GlobalConfig = {
   slug: 'home',
@@ -15,9 +16,9 @@ export const Home: GlobalConfig = {
             { name: 'kicker', type: 'text', admin: { description: 'Small label above the headline.' } },
             {
               name: 'headline',
-              type: 'text',
+              type: 'textarea',
               required: true,
-              admin: { description: 'Main hero headline.' },
+              admin: { description: 'Start a new line for the accented part of your homepage headline.' },
             },
             { name: 'lede', type: 'textarea', required: true },
             {
@@ -58,6 +59,7 @@ export const Home: GlobalConfig = {
             },
           ],
         },
+        { label: 'Engineering offer', fields: offerFields },
         {
           label: 'Sections',
           fields: [

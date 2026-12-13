@@ -4,7 +4,7 @@ import { fileURLToPath } from 'url'
 import type { Payload } from 'payload'
 import { convertMarkdownToLexical, editorConfigFactory } from '@payloadcms/richtext-lexical'
 import { stripFrontMatter } from './lexical'
-import { description, roleTitle, siteTitle } from '../lib/positioning'
+import { description, engineeringPath, homeDefaults, offerDefaults, roleTitle, siteTitle } from '../lib/positioning'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 const contentDir = path.join(dirname, 'content')
@@ -67,12 +67,11 @@ export async function seed(payload: Payload) {
   await payload.updateGlobal({
     slug: 'home',
     data: {
-      kicker: 'AI engineering for operations teams',
-      headline: roleTitle,
-      lede: description,
+      ...homeDefaults,
+      ...offerDefaults,
       ctas: [
-        { label: 'Book a call', url: 'mailto:mohamed_gaafar@ieee.org', style: 'primary' },
-        { label: 'See case studies', url: '/#work', style: 'secondary' },
+        { label: 'Discuss your project', url: '#contact', style: 'primary' },
+        { label: 'Explore AI pilots', url: engineeringPath, style: 'secondary' },
         { label: 'Résumé', url: '/resume', style: 'link' },
       ],
       focusTags: [
@@ -88,9 +87,6 @@ export async function seed(payload: Payload) {
         { value: '50K+', label: 'voice AI calls supported' },
         { value: '70%', label: 'less grant-research admin work' },
       ],
-      servicesHeading: 'How I work',
-      servicesIntro:
-        'Most engagements take one of three shapes, from owning the whole engineering function to shipping a single well-defined build.',
       visibility: {
         showServices: true,
         showCaseStudies: true,

@@ -11,10 +11,19 @@ import { createMarmaladeMotion } from '../lib/marmalade'
 import { ContactOptions } from './ContactOptions'
 import { WhatsAppLink, defaultMessage, engineeringMessage, factoryMessage } from './WhatsAppLink'
 import { RequestPreview } from './RequestPreview'
-import { positioning, roleTitle } from '../lib/positioning'
+import { offerContent, offerDefaults, positioning, roleTitle } from '../lib/positioning'
 import PageTransition from '../app/(frontend)/template'
+import { conversionEvent } from '../lib/conversion'
 
-assert.equal(positioning({ roleTitle: 'AI Engineer & Fractional CTO' }).role, roleTitle)
+assert.deepEqual(conversionEvent('mailto:a@example.com?body=private'), { event: 'contact_click', method: 'email' })
+assert.deepEqual(conversionEvent('https://wa.me/123?text=private'), { event: 'contact_click', method: 'whatsapp' })
+assert.deepEqual(conversionEvent('#contact'), { event: 'project_cta' })
+assert.equal(conversionEvent('/unrelated'), undefined)
+
+assert.equal(positioning(null).role, roleTitle)
+assert.equal(offerContent({ pilotTitle: 'An edited title' }).pilotTitle, 'An edited title')
+assert.equal(offerContent({ pilotTitle: ' ' }).pilotTitle, offerDefaults.pilotTitle)
+assert.match(renderToStaticMarkup(<ContactOptions email="a@example.com" message="A&B?" />), /body=A%26B%3F/)
 assert.equal(positioning({ roleTitle: 'My updated role' }).role, 'My updated role')
 assert.doesNotMatch(renderToStaticMarkup(<RequestPreview />), /<button/)
 const demo = renderToStaticMarkup(<RequestPreview interactive />)
