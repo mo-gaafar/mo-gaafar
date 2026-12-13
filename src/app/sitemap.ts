@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { getPayloadClient } from '../lib/payload'
 import { siteUrl } from '../lib/seo'
+import { engineeringPath } from '../lib/positioning'
 
 export const dynamic = 'force-dynamic'
 
@@ -16,7 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }] : [])
   }))
   return [
-    ...['', '/offers/ai-software-factory', '/projects', '/blog', '/blog/archive', '/publications', '/resume'].map((path) => ({ url: `${siteUrl()}${path}` })),
+    ...['', engineeringPath, '/offers/ai-software-factory', '/projects', '/blog', '/blog/archive', '/publications', '/resume'].map((path) => ({ url: `${siteUrl()}${path}` })),
     ...groups.flat(),
   ]
 }

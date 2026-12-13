@@ -7,6 +7,9 @@ import { ClientProof } from '../../components/ClientProof'
 import { CatPlayground } from '../../components/CatPlayground'
 import { NewsletterSignup } from '../../components/NewsletterSignup'
 import { HeroPostcards } from '../../components/HeroPostcards'
+import { engineeringPath, positioning } from '../../lib/positioning'
+import { engineeringMessage } from '../../components/WhatsAppLink'
+import { RequestPreview } from '../../components/RequestPreview'
 
 export const dynamic = 'force-dynamic'
 
@@ -34,8 +37,7 @@ export default async function HomePage() {
   ])
   const name = `${settings.firstName || 'Mohamed'} ${settings.lastName || 'Gaafar'}`
   const portrait = mediaUrl(settings.profileImage, '/img/mo.jpeg')!
-  const description =
-    'I build AI agents, knowledge systems and software delivery workflows. From a messy process to a working system your team can use.'
+  const { role, description } = positioning(settings)
   return (
     <>
       <script
@@ -49,7 +51,11 @@ export default async function HomePage() {
               '@type': 'Person',
               '@id': `${siteUrl()}/#person`,
               name,
-              jobTitle: settings.roleTitle,
+              jobTitle: role,
+              makesOffer: {
+                '@type': 'Offer',
+                itemOffered: { '@type': 'Service', '@id': `${siteUrl()}${engineeringPath}#service`, name: 'Forward-deployed AI engineering', url: `${siteUrl()}${engineeringPath}` },
+              },
               description,
               image: new URL(portrait, siteUrl()).href,
               sameAs: settings.socials
@@ -62,19 +68,22 @@ export default async function HomePage() {
       <header className="hero hub-hero" id="about">
         <div className="hero-grid">
           <div className="hero-copy">
-            <p className="hero-kicker">AI engineering · Practical automation</p>
+            <p className="hero-kicker">AI engineering for operations teams</p>
             <p className="hero-name">Hi, I’m {name}.</p>
             <h1>
-              Good ideas.
-              <span className="accent">Working systems.</span>
+              Internal tools.
+              <span className="accent">Pilot-ready MVPs.</span>
             </h1>
-            <p className="hero-lede">{description}</p>
+            <p className="hero-lede">
+              I’m a senior forward-deployed engineer. I work alongside your team to turn inboxes
+              and spreadsheets into internal tools, test AI agents on real tasks and ship improvements in short cycles.
+            </p>
             <div className="hero-actions">
-              <a className="btn btn-primary" href="#contact">
-                Let’s talk about your project <Icon name="arrowOutward" />
-              </a>
+              <Link className="btn btn-primary" href={engineeringPath}>
+                Explore the pilot <Icon name="arrowOutward" />
+              </Link>
               <a className="btn btn-secondary" href="#offers">
-                Explore how I can help <Icon name="arrowDown" />
+                See all services <Icon name="arrowDown" />
               </a>
             </div>
           </div>
@@ -90,51 +99,37 @@ export default async function HomePage() {
       <section className="section" id="offers">
         <div className="section-head">
           <p className="eyebrow">Ways to work together</p>
-          <h2>Start with the problem.</h2>
-          <p className="lead">
-            A connected delivery process. A useful AI agent. Knowledge your team can actually find.
-          </p>
+          <h2>What could your team stop doing by hand?</h2>
         </div>
-        <Link className="featured-offer reveal" href="/offers/ai-software-factory">
+        <Link className="featured-offer reveal" href={engineeringPath}>
           <div>
-            <span className="offer-label">For agencies · Featured offer</span>
-            <h3>
-              Your agency’s
-              <br />
-              AI software factory.
-            </h3>
+            <span className="offer-label">For operations teams</span>
+            <h3>Forward-deployed AI engineering</h3>
             <p>
-              Connect client requests, Linear planning, development and ongoing care—with people in
-              control.
+              Show me one repetitive workflow. I’ll build the first working version with the
+              people who run it, then use their feedback to get it ready for a pilot.
             </p>
-            <span className="offer-link">Explore the offer <Icon name="arrowOutward" /></span>
+            <span className="offer-link">Try the workflow example <Icon name="arrowOutward" /></span>
           </div>
-          <div className="offer-mini-flow" aria-hidden="true">
-            <span>01 / Understand</span>
-            <i><Icon name="arrowDown" /></i>
-            <span>02 / Build & check</span>
-            <i><Icon name="arrowDown" /></i>
-            <span>03 / Deliver & maintain</span>
-          </div>
+          <RequestPreview />
         </Link>
         <div className="other-services">
           <article>
-            <h3>AI agents & automation</h3>
+            <h3>AI software factory for agencies</h3>
             <p>
-              Connect tools and reduce repetitive operational work, with review where it matters.
+              Connect client requests, planning, development, automated tests and maintenance.
+            </p>
+            <Link className="text-link" href="/offers/ai-software-factory">
+              Explore agency delivery <Icon name="arrowOutward" />
+            </Link>
+          </article>
+          <article>
+            <h3>Workflow automation</h3>
+            <p>
+              Already have the right tools? I can automate routing, reminders and approvals between them.
             </p>
             <a className="text-link" href="#contact">
               Discuss your workflow <Icon name="arrowOutward" />
-            </a>
-          </article>
-          <article>
-            <h3>Knowledge systems & RAG</h3>
-            <p>
-              Turn scattered documents into searchable knowledge and answers grounded in your
-              sources.
-            </p>
-            <a className="text-link" href="#contact">
-              Discuss your knowledge system <Icon name="arrowOutward" />
             </a>
           </article>
         </div>
@@ -143,8 +138,7 @@ export default async function HomePage() {
         <section className="section" id="work">
           <div className="section-head">
             <p className="eyebrow">Selected work</p>
-            <h2>From the idea to the real world.</h2>
-            <p className="lead">A few examples of my engineering and automation work.</p>
+            <h2>AI tools in daily use</h2>
           </div>
           <div className="case-grid">
             {caseStudies.map((c) => (
@@ -221,10 +215,10 @@ export default async function HomePage() {
           <p className="eyebrow">Let’s talk</p>
           <h2>What would you like to make work?</h2>
           <p className="lead">
-            Send me a little context about your team and the problem you’re solving.
+            Tell me who does the work today, where they get stuck and what you’d like to test first.
           </p>
         </div>
-        <ContactOptions email={settings.email} />
+        <ContactOptions email={settings.email} message={engineeringMessage} />
       </section>
     </>
   )

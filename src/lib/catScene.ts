@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { createMarmaladeMotion, tabbyCoat, tabbyEar } from './marmalade'
 
 export type CatVersion = 1 | 2 | 3
 
@@ -30,8 +31,11 @@ export function makeCat(version: CatVersion = 3) {
     parent.add(mesh)
     return mesh
   }
-  blob(cat, orange, [0, 0.85, -0.15], [0.56, 0.57, 0.82])
-  blob(cat, cream, [0, 0.82, 0.5], [0.4, 0.48, 0.15])
+  const body = version === 3 ? tabbyCoat('body') : new THREE.Mesh(sphere, orange)
+  body.position.set(0, .85, -.15)
+  body.scale.set(.56, .57, .82)
+  cat.add(body)
+  blob(cat, cream, [0, 0.82, 0.5], [0.4, 0.48, version === 3 ? .2 : .15])
   const legs: THREE.Group[] = []
   for (const x of [-0.36, 0.36])
     for (const z of [-0.63, 0.43]) {
@@ -50,16 +54,26 @@ export function makeCat(version: CatVersion = 3) {
   head.add(lids)
   head.position.set(0, 1.4, 0.58)
   cat.add(head)
-  blob(head, orange, [0, 0, 0], [0.66, 0.59, 0.54])
+  const face = version === 3 ? tabbyCoat('head') : new THREE.Mesh(sphere, orange)
+  face.scale.set(.66, .59, .54)
+  head.add(face)
+  const ears: THREE.Group[] = []
   for (const side of [-1, 1]) {
-    const ear = new THREE.Mesh(new THREE.ConeGeometry(0.27, 0.62, 3), orange)
-    ear.position.set(side * 0.43, 0.51, -0.02)
-    ear.rotation.set(0, Math.PI, side * -0.18)
-    head.add(ear)
-    const inner = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.39, 3), pink)
-    inner.position.set(side * 0.43, 0.52, 0.13)
-    inner.rotation.copy(ear.rotation)
-    head.add(inner)
+    if (version === 3) {
+      const ear = tabbyEar(side, orange, pink)
+      ear.rotation.z = -side * .33
+      ears.push(ear)
+      head.add(ear)
+    } else {
+      const ear = new THREE.Mesh(new THREE.ConeGeometry(0.27, 0.62, 3), orange)
+      ear.position.set(side * 0.43, 0.51, -0.02)
+      ear.rotation.set(0, Math.PI, side * -0.18)
+      head.add(ear)
+      const inner = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.39, 3), pink)
+      inner.position.set(side * 0.43, 0.52, 0.13)
+      inner.rotation.copy(ear.rotation)
+      head.add(inner)
+    }
     blob(head, cream, [side * 0.19, -0.2, 0.45], [0.26, 0.2, 0.13])
     const eye = new THREE.Group()
     eye.position.set(side * 0.26, 0.06, 0.46)
@@ -86,13 +100,15 @@ export function makeCat(version: CatVersion = 3) {
       head.add(new THREE.Mesh(new THREE.TubeGeometry(smile, 12, .011, 6), stripe))
     }
     for (let i = 0; i < 3; i++) {
-      const cheek = blob(
-        head,
-        stripe,
-        [side * (0.53 - i * 0.025), -0.04 - i * 0.11, 0.32],
-        [0.12, 0.025, 0.045],
-      )
-      cheek.rotation.z = side * 0.3
+      if (version < 3) {
+        const cheek = blob(
+          head,
+          stripe,
+          [side * (0.53 - i * 0.025), -0.04 - i * 0.11, 0.32],
+          [0.12, 0.025, 0.045],
+        )
+        cheek.rotation.z = side * 0.3
+      }
       const whisker = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.4, 5), cream)
       whisker.position.set(side * 0.48, -0.18 - i * 0.07, 0.55)
       whisker.rotation.z = (version === 3 ? -side : side) * (1.2 + i * 0.25)
@@ -100,11 +116,11 @@ export function makeCat(version: CatVersion = 3) {
     }
   }
   blob(head, pink, [0, -0.14, 0.59], [0.09, 0.065, 0.045])
-  for (const x of [-0.18, 0, 0.18]) {
+  for (const x of version === 3 ? [] : [-0.18, 0, 0.18]) {
     const mark = blob(head, stripe, [x, 0.36, 0.39], [0.045, 0.14, 0.025])
     mark.rotation.z = -x
   }
-  for (const z of [-0.55, -0.2, 0.15])
+  for (const z of version === 3 ? [] : [-0.55, -0.2, 0.15])
     for (const x of [-0.49, 0.49]) {
       const mark = blob(cat, stripe, [x, 0.95, z], [0.07, 0.32, 0.09])
       mark.rotation.z = Math.sign(x) * 0.2
@@ -121,7 +137,7 @@ export function makeCat(version: CatVersion = 3) {
   if (version < 3) {
     tail.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 20, .12, 8), orange))
     blob(tail, stripe, [.15, 1.05, -.25], [.12, .13, .12])
-    return { cat, legs, head, tail, eyes, lids }
+    return { cat, legs, head, tail, eyes, lids, body, ears }
   }
   const fur = new THREE.TubeGeometry(curve, 24, .12, 12)
   for (let i = 0; i < 24; i++) {
@@ -130,7 +146,7 @@ export function makeCat(version: CatVersion = 3) {
   }
   tail.add(new THREE.Mesh(fur, [orange, stripe, cream]))
   blob(tail, cream, [0.15, 1.05, -0.25], [0.12, 0.13, 0.12])
-  return { cat, legs, head, tail, eyes, lids }
+  return { cat, legs, head, tail, eyes, lids, body, ears }
 }
 
 export function makePettingHand() {
@@ -155,9 +171,9 @@ export function makePettingHand() {
   wrist.rotation.z = -Math.PI / 2
   wrist.position.x = .31
   hand.add(wrist)
-  const arm = new THREE.Mesh(new THREE.CylinderGeometry(.22, .185, .54, 24), sleeve)
+  const arm = new THREE.Mesh(new THREE.CylinderGeometry(.32, .185, 5, 24), sleeve)
   arm.rotation.z = -Math.PI / 2
-  arm.position.x = .68
+  arm.position.x = 2.91
   hand.add(arm)
   const edge = new THREE.Mesh(new THREE.CylinderGeometry(.209, .209, .115, 24), cuff)
   edge.rotation.z = -Math.PI / 2
@@ -179,15 +195,19 @@ export function createCatScene(canvas: HTMLCanvasElement, onLost: () => void, ve
   const original = version === 1
   if (original) camera.position.set(3.1, 2.6, 5.5)
   else camera.position.set(1.15, 2.25, 5.25)
-  camera.lookAt(0, original ? 1 : version === 2 ? .85 : 1.04, 0)
+  camera.lookAt(0, original ? 1 : version === 2 ? .85 : .96, 0)
   scene.add(original ? new THREE.HemisphereLight(0xffefd7, 0x64757c, 3) : new THREE.HemisphereLight(0xfff1db, 0x747f88, 1.9))
   const light = original ? new THREE.DirectionalLight(0xffffff, 3) : new THREE.DirectionalLight(0xfff6eb, 2)
   light.position.set(-3, 5, 4)
   scene.add(light)
-  const { cat, legs, head, tail, eyes, lids } = makeCat(version)
+  const rig = makeCat(version)
+  const { cat, legs, head, tail, eyes } = rig
   const hand = version === 3 ? makePettingHand() : null
   if (hand) {
-    head.add(hand)
+    scene.add(hand)
+    const rim = new THREE.DirectionalLight(0xffdfb1, 1.6)
+    rim.position.set(2, 4, -4)
+    scene.add(rim)
     hand.visible = false
   }
   scene.add(cat)
@@ -216,6 +236,7 @@ export function createCatScene(canvas: HTMLCanvasElement, onLost: () => void, ve
   shadow.position.y = .008
   shadow.visible = !original
   scene.add(shadow)
+  const motion = hand && createMarmaladeMotion(rig, hand, camera, shadowTexture)
   let paused = true
   let visible = false
   let lost = false
@@ -225,20 +246,12 @@ export function createCatScene(canvas: HTMLCanvasElement, onLost: () => void, ve
   let previous = 0
   let petTime = 3
   const smooth = THREE.MathUtils.smoothstep
-  function stroke(elapsed: number) {
-    if (!hand) return
-    const contact = smooth(elapsed, .25, .65) * (1 - smooth(elapsed, 2.25, 2.7))
-    const sweep = Math.sin((elapsed - .65) * Math.PI * 2.4)
-    hand.visible = elapsed < 2.85
-    hand.scale.setScalar(smooth(elapsed, .05, .45) * (1 - smooth(elapsed, 2.4, 2.85)))
-    hand.position.set(.13 + .09 * sweep, .715 + .29 * (1 - contact), .025 + .16 * sweep)
-    hand.rotation.z = .12 + .075 * sweep
-    head.rotation.z = -.13 * contact + Math.sin(time * 1.2) * .05 * (1 - contact)
-    head.rotation.x = -.105 * contact
-    lids.visible = contact > .55
-    for (const eye of eyes) eye.visible = !lids.visible
-  }
   const render = () => {
+    if (motion) {
+      shadow.position.x = cat.position.x
+      shadow.position.z = cat.position.z
+      shadow.rotation.z = cat.rotation.y
+    }
     if (!lost) renderer.render(scene, camera)
   }
   const sync = () => {
@@ -247,10 +260,15 @@ export function createCatScene(canvas: HTMLCanvasElement, onLost: () => void, ve
     render()
   }
   function animate(now: number) {
-    if (previous && now - previous < 1000 / 30) return
+    if (previous && now - previous < 1000 / 30 - 1) return
     const delta = previous ? Math.min((now - previous) / 1000, 0.1) : 0
     time += delta
     previous = now
+    if (motion) {
+      motion.update(delta)
+      render()
+      return
+    }
     petTime = Math.min(3, petTime + delta)
     const petting = petTime < 1.6
     if (original) {
@@ -265,16 +283,13 @@ export function createCatScene(canvas: HTMLCanvasElement, onLost: () => void, ve
       render()
       return
     }
-    const attention = hand ? smooth(petTime, 0, .55) * (1 - smooth(petTime, 2.45, 3)) : 0
     // Wander in an oval and ease into a short rest between laps.
-    const speed = version === 2 && petting ? 0 : (1 - attention) * smooth(Math.sin(time * .65), -.8, -.15)
+    const speed = petting ? 0 : smooth(Math.sin(time * .65), -.8, -.15)
     distance += delta * speed
     const angle = distance * .77 + 1.1
     cat.position.set(.84 * Math.sin(angle), Math.abs(Math.sin(distance * 5)) * .025 * speed, -.42 * Math.cos(angle))
     const heading = rotation + Math.atan2(.84 * Math.cos(angle), .42 * Math.sin(angle))
-    const facing = Math.atan2(camera.position.x - cat.position.x, camera.position.z - cat.position.z)
-    const turn = facing - heading
-    cat.rotation.y = heading + Math.atan2(Math.sin(turn), Math.cos(turn)) * attention
+    cat.rotation.y = heading
     shadow.position.x = cat.position.x
     shadow.position.z = cat.position.z
     shadow.rotation.z = cat.rotation.y
@@ -283,11 +298,10 @@ export function createCatScene(canvas: HTMLCanvasElement, onLost: () => void, ve
       leg.rotation.x = Math.sin(stride) * .46 * speed
       leg.position.y = .65 + Math.max(0, Math.cos(stride)) * .07 * speed
     })
-    tail.rotation.z = Math.sin(time * (version === 2 && petting ? 3.6 : 1.8)) * .23 + attention * .2 * Math.sin(time * 4)
-    head.rotation.y = Math.sin(time * .85) * .24 * (1 - attention)
-    if (hand) stroke(petTime)
-    else head.rotation.z = petting ? -.2 : Math.sin(time * 1.2) * .05
-    const blink = version === 2 && petting ? .18 : THREE.MathUtils.clamp(Math.abs((time + 2) % 4.6 - 2.3) * 9, .08, 1)
+    tail.rotation.z = Math.sin(time * (petting ? 3.6 : 1.8)) * .23
+    head.rotation.y = Math.sin(time * .85) * .24
+    head.rotation.z = petting ? -.2 : Math.sin(time * 1.2) * .05
+    const blink = petting ? .18 : THREE.MathUtils.clamp(Math.abs((time + 2) % 4.6 - 2.3) * 9, .08, 1)
     eyes.forEach(eye => { eye.scale.y = blink })
     render()
   }
@@ -320,20 +334,19 @@ export function createCatScene(canvas: HTMLCanvasElement, onLost: () => void, ve
       sync()
     },
     pet() {
-      if (!hand) {
+      if (motion) motion.pet(paused)
+      else {
         petTime = 0
         if (paused) head.rotation.z = head.rotation.z > 0 ? -.18 : .18
-      } else if (paused) {
-        petTime = hand.visible ? 3 : 1
-        stroke(petTime)
-      } else if (petTime >= 2.45) {
-        petTime = 0
-      } else if (petTime > .65) {
-        petTime -= Math.floor((petTime - .65) * 1.2) / 1.2
       }
       render()
     },
     turn() {
+      if (motion) {
+        motion.turn(paused)
+        render()
+        return
+      }
       rotation += Math.PI / 4
       cat.rotation.y += Math.PI / 4
       shadow.rotation.z = cat.rotation.y

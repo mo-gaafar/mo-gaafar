@@ -8,6 +8,7 @@ import { Nav } from '../../components/Nav'
 import { Footer } from '../../components/Footer'
 import { getPayloadClient } from '../../lib/payload'
 import { pageMetadata, siteUrl } from '../../lib/seo'
+import { positioning } from '../../lib/positioning'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
 const sora = Sora({ subsets: ['latin'], variable: '--font-sora', display: 'swap' })
@@ -18,8 +19,7 @@ const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t){d
 export async function generateMetadata(): Promise<Metadata> {
   const payload = await getPayloadClient()
   const s = await payload.findGlobal({ slug: 'site-settings' }).catch(() => null)
-  const title = s?.siteTitle || 'Mohamed Gaafar'
-  const description = s?.description || 'AI Engineer & Fractional CTO'
+  const { title, description } = positioning(s)
   const url = siteUrl()
   return {
     ...pageMetadata(title, description, '/'),
@@ -35,7 +35,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
   const s = await payload.findGlobal({ slug: 'site-settings' }).catch(() => null)
 
   const name = `${s?.firstName ?? 'Mohamed'} ${s?.lastName ?? 'Gaafar'}`
-  const role = s?.roleTitle ?? 'AI Engineer & Fractional CTO'
+  const { role } = positioning(s)
   const socials = (s?.socials ?? []).map((x) => ({ label: x.label, url: x.url }))
   const analyticsId = s?.analyticsId
 

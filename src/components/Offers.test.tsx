@@ -6,12 +6,21 @@ import { initialReviews } from '../seed/reviews'
 import { FactoryWalkthrough } from './FactoryWalkthrough'
 import { CatPlayground } from './CatPlayground'
 import { makeCat, makePettingHand } from '../lib/catScene'
-import { Box3, Mesh } from 'three'
+import { Box3, Mesh, PerspectiveCamera, Texture, Vector3 } from 'three'
+import { createMarmaladeMotion } from '../lib/marmalade'
 import { ContactOptions } from './ContactOptions'
-import { WhatsAppLink, defaultMessage, factoryMessage } from './WhatsAppLink'
+import { WhatsAppLink, defaultMessage, engineeringMessage, factoryMessage } from './WhatsAppLink'
+import { RequestPreview } from './RequestPreview'
+import { positioning, roleTitle } from '../lib/positioning'
 import PageTransition from '../app/(frontend)/template'
 
-for (const message of [defaultMessage, factoryMessage, 'A&B? "quotes" + café']) {
+assert.equal(positioning({ roleTitle: 'AI Engineer & Fractional CTO' }).role, roleTitle)
+assert.equal(positioning({ roleTitle: 'My updated role' }).role, 'My updated role')
+assert.doesNotMatch(renderToStaticMarkup(<RequestPreview />), /<button/)
+const demo = renderToStaticMarkup(<RequestPreview interactive />)
+assert.equal((demo.match(/aria-pressed=/g) ?? []).length, 3)
+assert.match(demo, /New request/)
+for (const message of [defaultMessage, engineeringMessage, factoryMessage, 'A&B? "quotes" + café']) {
   const link = renderToStaticMarkup(<WhatsAppLink message={message} />)
   const href = link.match(/href="([^"]+)"/)![1]
   const url = new URL(href)
@@ -75,14 +84,17 @@ for (const version of [1, 2] as const) {
   assert.ok(!Array.isArray((early.tail.children[0] as Mesh).material))
 }
 
-const { cat, legs, eyes, head, lids } = makeCat()
+const rig = makeCat()
+const { cat, legs, eyes, head, lids } = rig
 assert.equal(lids.visible, false)
 const hand = makePettingHand()
 head.add(hand)
 hand.position.set(.13, .715, .025)
+hand.rotation.z = .075
 cat.updateMatrixWorld()
 const palmBounds = new Box3().setFromObject(hand, true)
 assert.ok(palmBounds.min.y > 1.86 && palmBounds.min.y < 2, 'The fingertips reach the crown above the eyes')
+head.remove(hand)
 assert.equal(legs.length, 4)
 assert.ok(legs.every(leg => leg.children.length === 2), 'Each paw moves with its leg')
 assert.equal(eyes.length, 2)
@@ -92,7 +104,30 @@ assert.ok(
   !bounds.isEmpty() && bounds.min.y >= -0.01 && bounds.max.y < 3,
   'Cat geometry must stay on the floor and inside the camera framing',
 )
-cat.traverse((object) => {
+const camera = new PerspectiveCamera()
+camera.position.set(1.15, 2.25, 5.25)
+const motion = createMarmaladeMotion(rig, hand, camera, new Texture())
+const previous = new Vector3()
+const paw = new Vector3()
+let planted = 0
+for (let frame = 0; frame < 360; frame++) {
+  motion.update(1 / 30)
+  legs[0].children[1].getWorldPosition(paw)
+  assert.ok(paw.y >= .139 && paw.y < .26)
+  if (paw.distanceTo(previous) < .0001) planted++
+  previous.copy(paw)
+}
+assert.ok(planted > 120, 'A supporting paw holds its ground while the cat moves')
+motion.turn(false)
+const yaw = cat.rotation.y
+motion.update(1 / 30)
+assert.ok(Math.abs(cat.rotation.y - yaw) < .2)
+motion.pet(false)
+for (let frame = 0; frame < 40; frame++) motion.update(1 / 30)
+assert.ok(hand.visible && lids.visible && hand.scale.x === 1)
+for (let frame = 0; frame < 90; frame++) motion.update(1 / 30)
+assert.ok(!hand.visible && !lids.visible)
+for (const model of [cat, hand]) model.traverse((object) => {
   if (!(object instanceof Mesh)) return
   const vertices = object.geometry.getAttribute('position')
   for (const coordinate of vertices.array) assert.ok(Number.isFinite(coordinate))

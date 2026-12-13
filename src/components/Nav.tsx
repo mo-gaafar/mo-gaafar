@@ -38,7 +38,7 @@ export function Nav({
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
   const contactHref =
-    pathname === '/' || pathname === '/offers/ai-software-factory' ? '#contact' : '/#contact'
+    pathname === '/' || pathname.startsWith('/offers/') ? '#contact' : '/#contact'
   const cta = contactAction(bookingUrl, email)
 
   return (

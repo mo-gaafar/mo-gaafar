@@ -4,6 +4,7 @@ import { fileURLToPath } from 'url'
 import type { Payload } from 'payload'
 import { convertMarkdownToLexical, editorConfigFactory } from '@payloadcms/richtext-lexical'
 import { stripFrontMatter } from './lexical'
+import { description, roleTitle, siteTitle } from '../lib/positioning'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 const contentDir = path.join(dirname, 'content')
@@ -42,10 +43,9 @@ export async function seed(payload: Payload) {
     data: {
       firstName: 'Mohamed',
       lastName: 'N. Gaafar',
-      roleTitle: 'AI Engineer & Fractional CTO',
-      siteTitle: 'Mohamed Gaafar — AI Engineer & Fractional CTO',
-      description:
-        'AI engineer and fractional CTO. I build production RAG platforms, voice AI agents, and workflow automation, and run engineering for founders who need technical leadership without a full-time hire.',
+      roleTitle,
+      siteTitle,
+      description,
       email: 'mohamed_gaafar@ieee.org',
       phone: '+201155277008',
       location: 'Turin, Italy · Cairo, Egypt',
@@ -67,10 +67,9 @@ export async function seed(payload: Payload) {
   await payload.updateGlobal({
     slug: 'home',
     data: {
-      kicker: 'Applied AI systems · Engineering leadership',
-      headline: 'AI Engineer & Fractional CTO',
-      lede:
-        'I build AI systems that survive contact with production: enterprise RAG, voice agents, workflow automation. When a build needs more than code, I step in as fractional CTO and run architecture, hiring, and delivery.',
+      kicker: 'AI engineering for operations teams',
+      headline: roleTitle,
+      lede: description,
       ctas: [
         { label: 'Book a call', url: 'mailto:mohamed_gaafar@ieee.org', style: 'primary' },
         { label: 'See case studies', url: '/#work', style: 'secondary' },

@@ -32,6 +32,7 @@ export function CatPlayground() {
   const [ready, setReady] = useState(false)
   const [paused, setPaused] = useState(true)
   const pausePreference = useRef<boolean | null>(null)
+  const idleTimer = useRef<number | undefined>(undefined)
   const [historyOpen, setHistoryOpen] = useState(false)
   const [version, setVersion] = useState<CatVersion>(latest.id)
   const selected = versions.find(entry => entry.id === version)!
@@ -73,6 +74,7 @@ export function CatPlayground() {
       })
     return () => {
       cancelled = true
+      window.clearTimeout(idleTimer.current)
       motion.removeEventListener('change', pauseForMotion)
       controls.current?.dispose()
       controls.current = null
@@ -83,6 +85,10 @@ export function CatPlayground() {
     if (!ready) return
     controls.current?.pet()
     setStatus('Purr. That’s the spot.')
+    window.clearTimeout(idleTimer.current)
+    idleTimer.current = window.setTimeout(() => {
+      setStatus(current => current === 'Purr. That’s the spot.' ? 'Marmalade, just hanging out.' : current)
+    }, version === 3 ? 3650 : 1600)
   }
 
   return (

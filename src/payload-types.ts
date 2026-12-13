@@ -1332,7 +1332,7 @@ export interface SiteSetting {
   firstName: string;
   lastName: string;
   /**
-   * Headline identity, e.g. "AI Engineer & Fractional CTO".
+   * Headline identity, e.g. "Senior Forward-Deployed Engineer".
    */
   roleTitle: string;
   /**

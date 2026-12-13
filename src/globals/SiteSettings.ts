@@ -18,7 +18,7 @@ export const SiteSettings: GlobalConfig = {
       name: 'roleTitle',
       type: 'text',
       required: true,
-      admin: { description: 'Headline identity, e.g. "AI Engineer & Fractional CTO".' },
+      admin: { description: 'Headline identity, e.g. "Senior Forward-Deployed Engineer".' },
     },
     {
       name: 'siteTitle',

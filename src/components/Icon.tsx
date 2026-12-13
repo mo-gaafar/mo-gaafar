@@ -21,6 +21,9 @@ import DarkModeRounded from '@mui/icons-material/DarkModeRounded'
 import MenuRounded from '@mui/icons-material/MenuRounded'
 import CloseRounded from '@mui/icons-material/CloseRounded'
 import InfoOutlined from '@mui/icons-material/InfoOutlined'
+import InboxRounded from '@mui/icons-material/InboxRounded'
+import AutoAwesomeRounded from '@mui/icons-material/AutoAwesomeRounded'
+import CheckCircleRounded from '@mui/icons-material/CheckCircleRounded'
 
 const icons = {
   whatsapp: WhatsApp,
@@ -43,6 +46,9 @@ const icons = {
   menu: MenuRounded,
   close: CloseRounded,
   info: InfoOutlined,
+  inbox: InboxRounded,
+  spark: AutoAwesomeRounded,
+  check: CheckCircleRounded,
 }
 
 export type IconName = keyof typeof icons

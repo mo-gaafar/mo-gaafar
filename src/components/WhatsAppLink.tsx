@@ -2,6 +2,8 @@ import React from 'react'
 import { Icon } from './Icon'
 
 export const whatsappUrl = 'https://wa.me/393514277009'
+export const engineeringMessage =
+  "Hi Mohamed, I'd like to explore an internal tool or MVP for our operations team. Can we scope a first pilot together?"
 export const defaultMessage =
   'Hi Mohamed, I found your website and would like to discuss an AI or software project.'
 export const factoryMessage =
