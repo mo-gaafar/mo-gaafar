@@ -86,6 +86,10 @@ export function CatPlayground() {
           Turn <Icon name="rotate" />
         </button>
       </div>
+      <p className="cat-note">
+        I try out the latest AI models on Marmalade. What you see here is a little demo of what
+        they can build in 3D.
+      </p>
     </aside>
   )
 }

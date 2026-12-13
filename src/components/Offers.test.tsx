@@ -5,7 +5,7 @@ import { ClientProof } from './ClientProof'
 import { initialReviews } from '../seed/reviews'
 import { FactoryWalkthrough } from './FactoryWalkthrough'
 import { CatPlayground } from './CatPlayground'
-import { makeCat } from '../lib/catScene'
+import { makeCat, makePettingHand } from '../lib/catScene'
 import { Box3, Mesh } from 'three'
 import { ContactOptions } from './ContactOptions'
 import { WhatsAppLink, defaultMessage, factoryMessage } from './WhatsAppLink'
@@ -62,7 +62,14 @@ const residentCat = renderToStaticMarkup(<CatPlayground />)
 assert.match(residentCat, /<canvas/)
 assert.doesNotMatch(residentCat, /Meet the 3D cat/)
 
-const { cat, legs, eyes } = makeCat()
+const { cat, legs, eyes, head, lids } = makeCat()
+assert.equal(lids.visible, false)
+const hand = makePettingHand()
+head.add(hand)
+hand.position.set(.13, .715, .025)
+cat.updateMatrixWorld()
+const palmBounds = new Box3().setFromObject(hand, true)
+assert.ok(palmBounds.min.y > 1.86 && palmBounds.min.y < 2, 'The fingertips reach the crown above the eyes')
 assert.equal(legs.length, 4)
 assert.ok(legs.every(leg => leg.children.length === 2), 'Each paw moves with its leg')
 assert.equal(eyes.length, 2)
