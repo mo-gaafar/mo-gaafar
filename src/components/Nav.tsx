@@ -56,7 +56,7 @@ export function Nav({
           <span className="brand-role">{role}</span>
         </Link>
         <div className="sidenav-controls">
-          <Link className="mobile-contact" href={contactHref} onClick={() => setOpen(false)}>Contact</Link>
+          <a className="mobile-contact" href={contactHref} onClick={() => setOpen(false)}>Contact</a>
           <ThemeToggle />
           <button
             type="button"
@@ -83,9 +83,9 @@ export function Nav({
         </ul>
 
         <div className="sidenav-foot">
-          <Link className="nav-cta" href={contactHref} onClick={() => setOpen(false)}>
+          <a className="nav-cta" href={contactHref} onClick={() => setOpen(false)}>
             Let’s talk <Icon name="arrow" size={16} />
-          </Link>
+          </a>
           {bookingUrl && (
             <a className="btn btn-secondary" href={cta.url} target="_blank" rel="noopener">
               <Icon name="send" size={15} />

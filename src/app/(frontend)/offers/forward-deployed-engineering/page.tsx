@@ -75,15 +75,21 @@ export default async function EngineeringPage() {
       </header>
       {(study || review) && <section className="section responsibility-grid" id="proof">
         {study && <div>
-          <p className="eyebrow">Selected work</p>
+          <p className="eyebrow">{study.client || 'Selected work'}</p>
           <h2>{study.title}</h2>
+          {study.headlineMetric && study.headlineMetricLabel && (
+            <p className="metric"><strong>{study.headlineMetric}</strong> {study.headlineMetricLabel}</p>
+          )}
           <p>{study.summary}</p>
           <Link className="text-link" href={`/case-studies/${study.slug}`}>
             Read the case study <Icon name="arrowOutward" />
           </Link>
         </div>}
         {review && <figure className="quote">
-          <figcaption><strong>{review.author}</strong> · {[review.role, review.location].filter(Boolean).join(' · ')}</figcaption>
+          <figcaption>
+            <p className="eyebrow">Client feedback</p>
+            <strong>{review.author}</strong>{[review.role, review.location].filter(Boolean).map((text, i) => <span key={i}> · {text}</span>)}
+          </figcaption>
           {typeof review.rating === 'number' && <div className="review-rating" aria-label={`Rated ${review.rating} out of 5`}>
             <span className="review-stars" aria-hidden="true">{Array.from({ length: Math.floor(review.rating) }, (_, index) => <Icon key={index} name="star" size={30} />)}</span>
           </div>}

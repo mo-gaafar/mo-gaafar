@@ -1016,6 +1016,9 @@ h4 {
 .review-rating { display: flex; flex-wrap: wrap; align-items: center; }
 .review-rating .review-stars { display: flex; }
 #proof .quote { margin: 0; }
+#proof .eyebrow { margin: 0 0 .75rem; color: var(--muted); font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+#proof .metric { padding-block: .8rem; border-block: 1px solid var(--border); }
+#proof .metric strong { display: inline-block; margin-right: .25rem; color: var(--primary); font: 700 1.65rem var(--font-display); vertical-align: middle; }
 #proof > :only-child { grid-column: 1 / -1; }
 .contact-actions .btn { justify-content: center; }
 .footer-socials { gap: .45rem; }
