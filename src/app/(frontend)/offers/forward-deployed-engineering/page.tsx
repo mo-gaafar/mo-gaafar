@@ -81,9 +81,10 @@ export default async function EngineeringPage() {
             <p className="metric"><strong>{study.headlineMetric}</strong> {study.headlineMetricLabel}</p>
           )}
           <p>{study.summary}</p>
-          <Link className="text-link" href={`/case-studies/${study.slug}`}>
+          {/* Native navigation preserves the offer document when returning to #proof. */}
+          <a className="text-link" href={`/case-studies/${study.slug}`}>
             Read the case study <Icon name="arrowOutward" />
-          </Link>
+          </a>
         </div>}
         {review && <figure className="quote">
           <figcaption>
