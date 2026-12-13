@@ -38,6 +38,9 @@ export default async function HomePage() {
   ])
   const name = `${settings.firstName || 'Mohamed'} ${settings.lastName || 'Gaafar'}`
   const portrait = mediaUrl(settings.profileImage, '/img/mo.jpeg')!
+  // Payload returns the CMS host in production. Its media route is also served by this app.
+  const imageURL = new URL(portrait, siteUrl())
+  const portraitSrc = imageURL.pathname.startsWith('/api/media/file/') ? imageURL.pathname : portrait
   const { role, description } = positioning(settings)
   const offer = offerContent(home)
   const service = `${offer.pilotTitle} ${offer.pilotAccent}`
@@ -62,7 +65,7 @@ export default async function HomePage() {
                 itemOffered: { '@type': 'Service', '@id': `${siteUrl()}${engineeringPath}#service`, name: service, url: `${siteUrl()}${engineeringPath}` },
               },
               description,
-              image: new URL(portrait, siteUrl()).href,
+              image: new URL(portraitSrc, siteUrl()).href,
               sameAs: settings.socials
                 ?.filter((s) => s.url.startsWith('https://'))
                 .map((s) => s.url),
@@ -90,8 +93,8 @@ export default async function HomePage() {
           </div>
           <aside className="hero-visual" aria-label="Portrait and a little about me">
             <div className="hero-portrait">
-              <Image src={portrait} width={800} height={800} priority sizes="(max-width: 880px) 110px, 430px"
-                unoptimized={!portrait.startsWith('/')} alt={mediaAlt(settings.profileImage, name)} />
+              <Image src={portraitSrc} width={800} height={800} priority sizes="(max-width: 880px) 110px, 430px"
+                unoptimized={!portraitSrc.startsWith('/')} alt={mediaAlt(settings.profileImage, name)} />
             </div>
           </aside>
         </div>
