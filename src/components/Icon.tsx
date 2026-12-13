@@ -20,6 +20,7 @@ import LightModeRounded from '@mui/icons-material/LightModeRounded'
 import DarkModeRounded from '@mui/icons-material/DarkModeRounded'
 import MenuRounded from '@mui/icons-material/MenuRounded'
 import CloseRounded from '@mui/icons-material/CloseRounded'
+import InfoOutlined from '@mui/icons-material/InfoOutlined'
 
 const icons = {
   whatsapp: WhatsApp,
@@ -41,6 +42,7 @@ const icons = {
   moon: DarkModeRounded,
   menu: MenuRounded,
   close: CloseRounded,
+  info: InfoOutlined,
 }
 
 export type IconName = keyof typeof icons

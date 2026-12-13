@@ -61,6 +61,19 @@ assert.doesNotMatch(renderToStaticMarkup(<ClientProof reviews={[{ ...reviewFixtu
 const residentCat = renderToStaticMarkup(<CatPlayground />)
 assert.match(residentCat, /<canvas/)
 assert.doesNotMatch(residentCat, /Meet the 3D cat/)
+assert.match(residentCat, /aria-expanded="false" aria-controls="cat-history"/)
+assert.match(residentCat, /id="cat-history" hidden/)
+assert.match(residentCat, /Currently GPT-6.3 Astra High/)
+assert.match(residentCat, /GPT-6.2 Astra/)
+assert.equal((residentCat.match(/aria-pressed="true"/g) ?? []).length, 1)
+assert.match(residentCat, /2026-12-11.*2026-12-13/)
+
+for (const version of [1, 2] as const) {
+  const early = makeCat(version)
+  assert.equal(early.lids.children.length, 0)
+  assert.equal(early.legs[0].children.length, version === 1 ? 1 : 2)
+  assert.ok(!Array.isArray((early.tail.children[0] as Mesh).material))
+}
 
 const { cat, legs, eyes, head, lids } = makeCat()
 assert.equal(lids.visible, false)
