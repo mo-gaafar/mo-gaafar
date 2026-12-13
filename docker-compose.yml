@@ -20,6 +20,8 @@ services:
       context: .
       dockerfile: Dockerfile
     restart: unless-stopped
+    volumes:
+      - payload-media:/app/media
     environment:
       # Point at the Coolify-managed PostgreSQL resource. Use its INTERNAL
       # hostname (same Docker network). Add ?sslmode=require if the DB enforces TLS.
@@ -48,6 +50,9 @@ services:
     networks:
       - default
       - coolify
+
+volumes:
+  payload-media:
 
 networks:
   coolify:

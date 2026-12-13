@@ -1065,6 +1065,8 @@ h4 {
 }
 @media (max-width: 360px) {
   .review-rating .review-stars svg { width: 28px; }
+  .hub-hero .hero-actions .btn-secondary { padding-inline: .5rem; gap: .3rem; }
+  .hub-hero .hero-actions .text-link { padding-inline: .15rem; font-size: .9rem; }
   .hub-hero ~ #contact, #contact { padding-block: 1.25rem; }
   #contact .lead { font-size: 1rem; margin-top: .65rem; }
   #contact .section-head { margin-bottom: 1rem; }
