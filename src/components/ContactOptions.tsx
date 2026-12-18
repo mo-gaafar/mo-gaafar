@@ -14,9 +14,6 @@ export function ContactOptions({ email, message }: { email?: string | null; mess
           </a>
         )}
       </div>
-      <p className="contact-hint">
-        You can edit the message before sending.
-      </p>
       <details className="contact-number">
         <summary>Show phone number</summary>
         <p>

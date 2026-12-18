@@ -1,0 +1,12 @@
+/* Payload's theme variables adapt to the selected admin color scheme. */
+:root { --theme-success-500: #176b87; --admin-highlight: #176b87; }
+html[data-theme="dark"] { --admin-highlight: #4cb6d6; }
+.nav__link, .nav-group__toggle { border-radius: 6px; padding-block: .42rem; }
+.nav__link:hover, .nav__link.active { background: color-mix(in srgb, var(--admin-highlight) 12%, transparent); }
+.nav-group__label { color: var(--admin-highlight); font-weight: 650; }
+.dashboard .card, .collapsible, .group-field { border-radius: 12px; }
+.dashboard .card { border: 1px solid var(--theme-elevation-150); padding: 1.15rem; }
+.dashboard .card:hover { border-color: var(--admin-highlight); }
+.field-type input:not([type=checkbox],[type=radio]), .field-type textarea { border-radius: 6px; }
+.field-type :is(input,textarea):focus-visible { outline: 2px solid var(--admin-highlight); outline-offset: 2px; }
+.field-description { line-height: 1.5; }

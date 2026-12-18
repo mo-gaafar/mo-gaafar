@@ -52,7 +52,6 @@ export async function seed(payload: Payload) {
       bookingUrl: '',
       resumeUrl: '/files/Mohamed%20Gaafar%20CV.pdf',
       upworkUrl: 'https://www.upwork.com/freelancers/~0169b1c1f18b963e0e',
-      analyticsId: 'G-5GL6K1NVFM',
       socials: [
         { label: 'GitHub', url: 'https://github.com/mo-gaafar/' },
         { label: 'LinkedIn', url: 'https://www.linkedin.com/in/mn-gaafar/' },

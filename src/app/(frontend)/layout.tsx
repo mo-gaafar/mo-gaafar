@@ -1,17 +1,15 @@
 import React from 'react'
 import type { Metadata } from 'next'
-import { Inter, Sora } from 'next/font/google'
-import Script from 'next/script'
+import { inter, sora } from '../../lib/fonts'
+import { business } from '../../lib/business'
 
 import './globals.css'
 import { Nav } from '../../components/Nav'
 import { Footer } from '../../components/Footer'
 import { getPayloadClient } from '../../lib/payload'
 import { pageMetadata, siteUrl } from '../../lib/seo'
-import { positioning } from '../../lib/positioning'
+import { offerContent, positioning } from '../../lib/positioning'
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
-const sora = Sora({ subsets: ['latin'], variable: '--font-sora', display: 'swap' })
 
 // Avoid a flash of the wrong theme before hydration.
 const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();`
@@ -37,7 +35,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
   const name = `${s?.firstName ?? 'Mohamed'} ${s?.lastName ?? 'Gaafar'}`
   const { role } = positioning(s)
   const socials = (s?.socials ?? []).map((x) => ({ label: x.label, url: x.url }))
-  const analyticsId = s?.analyticsId
+  const offer = offerContent(await payload.findGlobal({ slug: 'home', depth: 0 }))
 
   return (
     <html lang="en" className={`${inter.variable} ${sora.variable}`} suppressHydrationWarning>
@@ -56,20 +54,8 @@ export default async function FrontendLayout({ children }: { children: React.Rea
           />
           <main className="main" id="main-content" tabIndex={-1}>{children}</main>
         </div>
-        <div className="main">
-          <Footer name={name} socials={socials} />
-        </div>
-        {analyticsId && (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${analyticsId}`}
-              strategy="afterInteractive"
-            />
-            <Script id="ga4" strategy="afterInteractive">
-              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${analyticsId}');`}
-            </Script>
-          </>
-        )}
+        <Footer analyticsId={s?.analyticsId} name={s?.registeredName || business.registeredName} socials={socials} vat={s?.partitaIva || business.partitaIva} ateco={s?.ateco || business.ateco}
+          email={s?.email} title={offer.pilotContact} prompt={offer.pilotPrompt} message={offer.pilotMessage} />
       </body>
     </html>
   )

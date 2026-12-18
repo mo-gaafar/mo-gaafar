@@ -1,3 +1,4 @@
+import { business } from '../lib/business'
 import type { GlobalConfig } from 'payload'
 import { validButtondownUsername } from '../lib/newsletter'
 
@@ -65,7 +66,21 @@ export const SiteSettings: GlobalConfig = {
         },
       ],
     },
-    { name: 'analyticsId', type: 'text', admin: { description: 'GA4 measurement ID.' } },
+    { name: 'analyticsId', type: 'text', label: 'Google Analytics measurement ID', admin: { description: 'Optional. GA4 loads only after acceptance. Clear this field to disable it.' } },
+    {
+      type: 'collapsible', label: 'Professional details · public footer',
+      fields: [
+        { name: 'registeredName', required: true, defaultValue: business.registeredName, label: 'Registered professional name', type: 'text' },
+        { type: 'row', fields: [
+          { name: 'partitaIva', required: true, defaultValue: business.partitaIva, label: 'Personal Partita IVA', type: 'text',
+            admin: { description: '11 digits, including leading zeros. Published on every page.' },
+            validate: (v: unknown) => !v || (typeof v === 'string' && /^\d{11}$/.test(v)) || 'Enter 11 digits.' },
+          { name: 'ateco', required: true, defaultValue: business.ateco, label: 'Registered ATECO code', type: 'text',
+            admin: { description: 'Use the code on your VAT registration.' },
+            validate: (v: unknown) => !v || (typeof v === 'string' && /^\d{2}\.\d{2}\.\d{2}$/.test(v)) || 'Use XX.XX.XX.' },
+        ] },
+      ],
+    },
     {
       name: 'socials',
       type: 'array',

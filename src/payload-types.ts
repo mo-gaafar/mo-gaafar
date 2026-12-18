@@ -1370,9 +1370,18 @@ export interface SiteSetting {
     buttondownUsername: string;
   };
   /**
-   * GA4 measurement ID.
+   * Optional. GA4 loads only after acceptance. Clear this field to disable it.
    */
   analyticsId?: string | null;
+  registeredName: string;
+  /**
+   * 11 digits, including leading zeros. Published on every page.
+   */
+  partitaIva: string;
+  /**
+   * Use the code on your VAT registration.
+   */
+  ateco: string;
   socials?:
     | {
         label: 'GitHub' | 'LinkedIn' | 'X' | 'ORCID' | 'Email' | 'Upwork';
@@ -1488,6 +1497,9 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         buttondownUsername?: T;
       };
   analyticsId?: T;
+  registeredName?: T;
+  partitaIva?: T;
+  ateco?: T;
   socials?:
     | T
     | {

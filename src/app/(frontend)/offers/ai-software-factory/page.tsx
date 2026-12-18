@@ -1,8 +1,6 @@
 import { Icon } from '../../../../components/Icon'
 import Link from 'next/link'
 import { pageMetadata, jsonLd, siteUrl } from '../../../../lib/seo'
-import { factoryMessage } from '../../../../components/WhatsAppLink'
-import { ContactOptions } from '../../../../components/ContactOptions'
 import { getPayloadClient } from '../../../../lib/payload'
 import { FactoryWalkthrough } from '../../../../components/FactoryWalkthrough'
 import { upworkProfile } from '../../../../components/ClientProof'
@@ -15,10 +13,7 @@ export const metadata = pageMetadata(title, description, '/offers/ai-software-fa
 
 export default async function SoftwareFactoryPage() {
   const payload = await getPayloadClient()
-  const [settings, { docs: reviews }] = await Promise.all([
-    payload.findGlobal({ slug: 'site-settings' }),
-    payload.find({ collection: 'testimonials', where: { and: [{ featured: { equals: true } }, { project: { equals: 'Consultant & Engineer for VAPI AI Caller' } }] }, limit: 1, depth: 0 }),
-  ])
+  const { docs: reviews } = await payload.find({ collection: 'testimonials', where: { and: [{ featured: { equals: true } }, { project: { equals: 'Consultant & Engineer for VAPI AI Caller' } }] }, limit: 1, depth: 0 })
   const review = reviews[0]
   return (
     <>
@@ -165,17 +160,6 @@ export default async function SoftwareFactoryPage() {
           <Link href="/#work">Explore related engineering projects <Icon name="arrowOutward" /></Link>
         </p>
       </section>}
-      <section className="section" id="contact">
-        <div className="section-head">
-          <p className="eyebrow">Start with your bottleneck</p>
-          <h2>Where does delivery get stuck?</h2>
-          <p className="lead">
-            Tell me about your agency, your current tools and one workflow you want to improve.
-            We’ll identify a practical starting scope.
-          </p>
-        </div>
-        <ContactOptions email={settings.email} message={factoryMessage} />
-      </section>
     </>
   )
 }

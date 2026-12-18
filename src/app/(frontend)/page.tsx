@@ -3,7 +3,6 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { getPayloadClient, mediaAlt, mediaUrl } from '../../lib/payload'
 import { jsonLd, siteUrl } from '../../lib/seo'
-import { ContactOptions } from '../../components/ContactOptions'
 import { ClientProof } from '../../components/ClientProof'
 import { CatPlayground } from '../../components/CatPlayground'
 import { NewsletterSignup } from '../../components/NewsletterSignup'
@@ -210,14 +209,6 @@ export default async function HomePage() {
           </div>
           <NewsletterSignup newsletter={settings.newsletter} />
         </div>
-      </section>
-      <section className="section" id="contact">
-        <div className="section-head">
-          <p className="eyebrow">Let’s talk</p>
-          <h2>What’s holding your team back?</h2>
-          <p className="lead">{offer.pilotPrompt}</p>
-        </div>
-        <ContactOptions email={settings.email} message={offer.pilotMessage} />
       </section>
     </>
   )

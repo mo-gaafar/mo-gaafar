@@ -1,82 +1,4 @@
-/* ============================================================
-   Design tokens — ported from the previous site's teal system,
-   extended with a full dark theme. See docs/03-design-system.md.
-   ============================================================ */
-:root {
-  --primary: #176b87;
-  --primary-strong: #0f4f66;
-  --primary-soft: rgba(23, 107, 135, 0.12);
-  --primary-border: rgba(23, 107, 135, 0.28);
-  --accent: #b6425f;
-  --secondary: #f2b84b;
-
-  --ink: #0d171d;
-  --text: #15232b;
-  --muted: #5f6f78;
-
-  --bg: #f4f5f0;
-  --surface: #ffffff;
-  --surface-alt: #edf3f4;
-  --border: rgba(21, 35, 43, 0.12);
-
-  --shadow-soft: 0 18px 50px rgba(13, 23, 29, 0.08);
-  --shadow-card: 0 10px 28px rgba(13, 23, 29, 0.07);
-
-  --radius: 16px;
-  --radius-sm: 5px;
-  --nav-width: 14rem;
-  --maxw: 1240px;
-
-  --font-body: var(--font-inter), system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-  --font-display: var(--font-sora), var(--font-inter), system-ui, sans-serif;
-}
-
-:root[data-theme='dark'],
-:root:not([data-theme='light']) {
-  /* applied below via media query for system dark; [data-theme=dark] wins */
-}
-
-:root[data-theme='dark'] {
-  --primary: #4cb6d6;
-  --primary-strong: #6fc7e2;
-  --primary-soft: rgba(76, 182, 214, 0.14);
-  --primary-border: rgba(76, 182, 214, 0.3);
-  --accent: #e78299;
-
-  --ink: #f2f7f9;
-  --text: #d6e0e4;
-  --muted: #91a3ac;
-
-  --bg: #0a1317;
-  --surface: #101e24;
-  --surface-alt: #16272f;
-  --border: rgba(255, 255, 255, 0.1);
-
-  --shadow-soft: 0 18px 50px rgba(0, 0, 0, 0.4);
-  --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.32);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --primary: #4cb6d6;
-    --primary-strong: #6fc7e2;
-    --primary-soft: rgba(76, 182, 214, 0.14);
-    --primary-border: rgba(76, 182, 214, 0.3);
-    --accent: #e78299;
-
-    --ink: #f2f7f9;
-    --text: #d6e0e4;
-    --muted: #91a3ac;
-
-    --bg: #0a1317;
-    --surface: #101e24;
-    --surface-alt: #16272f;
-    --border: rgba(255, 255, 255, 0.1);
-
-    --shadow-soft: 0 18px 50px rgba(0, 0, 0, 0.4);
-    --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.32);
-  }
-}
+@import '../site-theme.css';
 
 /* ============================================================ Reset */
 *,
@@ -1081,4 +1003,93 @@ h4 {
     animation-duration: .65s; animation-delay: 0s;
   }
   .hub-hero .hero-actions { animation-delay: .18s; }
+}
+
+/* One continuous contact and legal footer. */
+.site-footer { padding-bottom: env(safe-area-inset-bottom); }
+.site-footer #contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  background: transparent;
+  text-align: left;
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+.site-footer #contact .section-head { margin: 0; }
+.site-footer #contact .eyebrow { justify-content: flex-start; color: var(--primary); }
+.site-footer #contact .lead { margin-inline: 0; max-width: 56ch; }
+.site-footer .contact-options { text-align: center; }
+.site-footer .contact-number { margin-top: .15rem; }
+.site-footer .contact-hint { margin-top: .7rem; }
+.site-footer .inner { padding-block: 1.4rem; gap: .75rem 1.5rem; }
+.site-footer #contact + .inner { border-top: 1px solid var(--border); }
+.footer-identity { max-width: 32rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1rem; }
+.footer-identity strong { width: 100%; color: var(--text); }
+.privacy-link { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .22em; }
+.privacy-page { max-width: 51rem; }
+.privacy-page h2 { margin: 2rem 0 .45rem; font-size: 1.3rem; }
+.privacy-page p { margin-block: .7rem; overflow-wrap: anywhere; }
+.privacy-page a, #newsletter-note a { text-decoration: underline; }
+@media (max-width: 960px) {
+  .site-footer #contact { grid-template-columns: 1fr; gap: 1.4rem; }
+  .site-footer .contact-options { width: min(100%, 30rem); }
+  .site-footer .inner { flex-direction: column; align-items: flex-start; gap: .35rem; }
+  .footer-identity { flex-direction: column; }
+  .site-footer .footer-socials { gap: .2rem; }
+}
+@media (max-width: 840px) {
+  .site-footer .contact-options { width: 100%; }
+  .site-footer #contact { padding-block: 2rem 1.2rem; }
+}
+.site-footer #contact h2, .site-footer #contact .lead, .footer-identity strong { text-wrap: balance; }
+@media (min-width: 521px) and (max-width: 960px) {
+  .site-footer .contact-actions { justify-content: flex-start; }
+  .site-footer .contact-options { text-align: left; }
+  .site-footer .contact-number { margin-inline: 0; }
+}
+.site-footer #contact h2 { font-size: clamp(1.55rem, 2.25vw, 2rem); line-height: 1.2; }
+.site-footer #contact { padding-block: clamp(1.65rem, 3vw, 2.8rem); }
+.site-footer .inner { padding-block: 1.15rem; }
+.site-footer .contact-number { margin-top: .5rem; }
+.site-footer .contact-number summary { font-size: .88rem; }
+.footer-privacy { display:flex; flex-wrap:wrap; gap:0 1.2rem; width:100%; }
+.footer-privacy .privacy-link { background:none; padding:0; border:none; font:inherit; font-size:.86rem; color:var(--primary); cursor:pointer; }
+.footer-socials a { padding-inline:.25rem; }
+#contact[data-floating=true] .whatsapp-link {
+  position:fixed; z-index:35; right:max(1rem,env(safe-area-inset-right)); bottom:calc(1rem + env(safe-area-inset-bottom));
+  width:54px; height:54px; border-radius:50%; padding:0; color:white; background:#087953;
+  border:2px solid var(--surface); box-shadow:0 5px 18px #03191838;
+}
+#contact[data-floating=true] .whatsapp-link svg { width:29px !important; height:29px !important; }
+#contact[data-floating=true] .whatsapp-link span {
+  position:absolute; right:calc(100% + .6rem); padding:.45rem .8rem; border-radius:.6rem;
+  font-size:.85rem; white-space:nowrap; background:var(--ink); color:var(--bg);
+  opacity:0; pointer-events:none; transition:opacity .15s;
+}
+#contact[data-floating=true] .whatsapp-link:is(:hover,:focus-visible) span { opacity:1; }
+body:has(.cookie-panel, .sidenav[data-open=true], input:focus, textarea:focus) #contact[data-floating=true] .whatsapp-link { visibility:hidden; }
+.cookie-panel {
+  position:fixed; z-index:90; left:1rem; bottom:calc(1rem + env(safe-area-inset-bottom));
+  width:min(28rem, calc(100vw - 2rem)); max-height:80dvh; overflow:auto;
+  padding:1.25rem; color:var(--text); background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--radius); box-shadow:var(--shadow-soft); font-size:.92rem; line-height:1.55;
+}
+.cookie-panel h2 { font-size:1.15rem; padding-right:2rem; }
+.cookie-panel p { margin:.6rem 0; }
+.cookie-panel a { text-decoration:underline; }
+.cookie-close { position:absolute; top:.4rem; right:.4rem; width:44px; height:44px; font-size:1.5rem; background:none; border:none; color:inherit; cursor:pointer; }
+.cookie-panel > div { display:grid; grid-template-columns:repeat(2,1fr); gap:.5rem; margin-top:1rem; }
+.cookie-panel .btn { justify-content:center; padding:.6rem .25rem; font-size:.85rem; }
+.cookie-panel .btn:hover { background:var(--primary-soft); }
+@media (max-width: 520px) {
+  .site-footer .contact-actions { gap:.6rem; }
+  .site-footer #contact { gap:1rem; padding-bottom:1rem; }
+  .site-footer .contact-number { margin-top:.15rem; }
+  .site-footer .footer-socials { width:100%; justify-content:space-between; }
+  .site-footer .inner { gap:.2rem; }
+  .cookie-panel { padding:1rem; }
+}
+@media (max-width: 360px) {
+  .cookie-panel > div { grid-template-columns:1fr; }
 }

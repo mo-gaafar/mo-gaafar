@@ -1,6 +1,5 @@
 import { cache } from 'react'
 import Link from 'next/link'
-import { ContactOptions } from '../../../../components/ContactOptions'
 import { Icon } from '../../../../components/Icon'
 import { RequestPreview } from '../../../../components/RequestPreview'
 import { getPayloadClient } from '../../../../lib/payload'
@@ -114,14 +113,6 @@ export default async function EngineeringPage() {
       <section className="section engineering-questions">
         <div className="section-head"><p className="eyebrow">Planning a pilot</p><h2>Common questions</h2></div>
         {questions.map(([question, answer], i) => <article key={i}><h3>{question}</h3><p>{answer}</p></article>)}
-      </section>
-      <section className="section" id="contact">
-        <div className="section-head">
-          <p className="eyebrow">Start a conversation</p>
-          <h2>{offer.pilotContact}</h2>
-          <p className="lead">{offer.pilotPrompt}</p>
-        </div>
-        <ContactOptions email={settings.email} message={offer.pilotMessage} />
       </section>
     </>
   )
